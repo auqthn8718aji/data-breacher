@@ -30,8 +30,8 @@ def check():
 
     h = str(data["hash"]).lower()
 
-    if(re.fullmatch(r"[0-9a-f]{40}", h) == False):
-            return jsonify({"error": "brak pola 'hash'"}), 400
+    if not re.fullmatch(r"[0-9a-f]{40}", h):
+        return jsonify({"error": "nieprawidlowy format hasha"}), 400
     
     print(f"check: hash={h[:5]}", flush=True)
 
