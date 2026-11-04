@@ -4,7 +4,8 @@ services:
     ports:
       - "8080:80"          # jedyny port opublikowany na hoście
     depends_on:
-      - backend            # nginx przy starcie musi znaleźć nazwę backend
+      backend:            # nginx przy starcie musi znaleźć nazwę backend
+        condition: service_healthy
 
   backend:
     build: ./backend
