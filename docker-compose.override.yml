@@ -9,5 +9,6 @@ services:
 
   frontend:
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
-
+      - ./frontend/index.html:/usr/share/nginx/html/index.html:ro
+      - ./frontend/style.css:/usr/share/nginx/html/style.css:ro
+      - ./frontend/script.js:/usr/share/nginx/html/script.js:ro

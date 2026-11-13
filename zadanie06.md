@@ -69,3 +69,36 @@ Q: co zawierał blad.html i dlaczego taka odpowiedź na serwerze produkcyjnym by
 A: blad.html zawieral komunikaty o bledach, ktore wynikaly z informacji ponizej, backend nie mogl sie polaczyc z baza(przetlumaczyc jej nazwy), bo ta byla wylaczona. Taka odpowiedz na serwerze produkcyjnym
 bylaby problemem bezpieczenstwa, poniewaz potencjalni "wrogowie" dowiedzieli by sie o czesci architektury serwera.
 psycopg2.OperationalError: could not translate host name "db" to address: Name or service not known
+
+
+3.
+curl http://localhost:8080/nginx.conf
+server {
+    listen 80;
+
+    # Pliki strony (index.html, style.css, script.js)
+    location / {
+        root /usr/share/nginx/html;
+        index index.html;
+    }
+
+    # Wszystko pod /api/ nginx przekazuje do usługi backend w sieci Compose
+    location /api/ {
+        proxy_pass http://backend:5000/;
+    }
+}
+
+
+curl -I http://localhost:8080/nginx.conf
+HTTP/1.1 404 Not Found
+Server: nginx/1.31.6
+Date: Fri, 13 Nov 2026 09:09:07 GMT
+Content-Type: text/html
+Content-Length: 153
+Connection: keep-alive
+
+Q: dlaczego obraz produkcyjny frontendu nie ma tego problemu (wskazówka: frontend/Dockerfile)?
+A: Ponieważ w docker-composie produkcyjnym nie ma bind mount'a frontendu. Natomiast w frontendowym Dockerfile'u jest taka linijka:
+COPY index.html style.css script.js /usr/share/nginx/html/ -> kopiuje ona pliki odpowiadajace za dzialanie frontendu do odpowiedniego katalogu w kontenerze, przez co nie potrzebujemy bind mounta.
+Q: dlaczego montowanie całego katalogu projektu do katalogu serwowanego przez serwer WWW jest ryzykowne.
+A: poniewaz klienci serwera WWW mogą obejrzeć/pobrać pliki, które sa w katalogu projektu, mimo iz nie powinni byc w stanie tego robic,
