@@ -70,4 +70,6 @@ jobs:
       - name: Logi przy błędzie
         if: failure()
         run: docker compose logs
+  build-frontend:
+    runs-on:
 
