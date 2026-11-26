@@ -7,7 +7,7 @@ RUN htmlhint index.html
 
 # --- Etap 2: obraz końcowy - sam nginx i pliki strony ---
 FROM nginx:alpine
-LABEL maintainer="imie.nazwisko@example.com" org.opencontainers.image.source="https://github.com/auqthn8718aji/breach-checker"
+LABEL maintainer="imie.nazwisko@example.com" org.opencontainers.image.source="https://github.com/auqthn8718aji/data-breacher"
 COPY --from=lint /site/ /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
