@@ -19,6 +19,13 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 80
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "125m"
+            limits:
+              memory: "32Mi"
+              cpu: "250m"
 ---
 apiVersion: v1
 kind: Service

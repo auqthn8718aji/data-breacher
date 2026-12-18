@@ -51,6 +51,13 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp                 # tmpfs: [/tmp] - gunicorn potrzebuje zapisywalnego /tmp
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "500m"
+            limits:
+              memory: "128Mi"
+              cpu: "1000m"    
       volumes:
         - name: tmp
           emptyDir:

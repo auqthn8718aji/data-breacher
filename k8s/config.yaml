@@ -6,4 +6,4 @@ metadata:
 data:
   DB_HOST: db
   REDIS_HOST: redis
-  LOG_URL: http://log:5001/log
+  LOG_URL: http://log:5999/log

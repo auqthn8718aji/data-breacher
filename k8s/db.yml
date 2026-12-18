@@ -42,6 +42,18 @@ spec:
                 secretKeyRef: { name: breach-checker, key: POSTGRES_PASSWORD }
           ports:
             - containerPort: 5432
+          readinessProbe:             # gotowy = /health odpowiada 200 (baza działa); nie = Service pomija Pod
+            exec:
+              command:
+                - sh
+                - -c
+                - 'pg_isready -h localhost -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:              # żywy = proces przyjmuje połączenia; nie = restart kontenera
+            tcpSocket:
+              port: 5432
+            periodSeconds: 10
           volumeMounts:
             - name: pgdata
               mountPath: /var/lib/postgresql/data
@@ -52,6 +64,13 @@ spec:
             - name: db-init
               mountPath: /data/leaked-sha1.txt
               subPath: leaked-sha1.txt
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "500m"
+            limits:
+              memory: "256Mi"
+              cpu: "1000m"
       volumes:
         - name: pgdata
           persistentVolumeClaim:
